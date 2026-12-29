@@ -1,8 +1,17 @@
 // ==UserScript==
 // @name         Ad-Shield Bypass Userscript
+// @description  Userscript to prevent Ad-Shield from activating
 // @match        *://*/*
 // @run-at       document-start
 // @grant        none
+// @version      1.0
+// @updateURL    https://codeberg.org/NotHMRC/ad-shield/raw/branch/main/ad-shield.user.js
+// @downloadURL  https://codeberg.org/NotHMRC/ad-shield/raw/branch/main/ad-shield.user.js
+// @namespace    https://codeberg.org/NotHMRC/ad-shield
+// @homepageURL  https://codeberg.org/NotHMRC/ad-shield
+// @supportURL   https://codeberg.org/NotHMRC/ad-shield/issues
+// @author       NotHMRC
+// @license      0BSD
 // ==/UserScript==
 (() => {
   const RealFunction = window.Function;
