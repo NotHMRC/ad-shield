@@ -4,7 +4,7 @@
 // @match        *://*/*
 // @run-at       document-start
 // @grant        none
-// @version      1.0
+// @version      1.1
 // @updateURL    https://codeberg.org/NotHMRC/ad-shield/raw/branch/main/ad-shield.user.js
 // @downloadURL  https://codeberg.org/NotHMRC/ad-shield/raw/branch/main/ad-shield.user.js
 // @namespace    https://codeberg.org/NotHMRC/ad-shield
@@ -31,4 +31,16 @@
   });
   swap(window, "Function");
   swap(RealFunction.prototype, "constructor");
+
+  // fallback for when the script changes — stop the popup spam and redirection to error-report.com
+  const realConfirm = window.confirm;
+  window.confirm = function (msg) {
+    if (!String(msg).includes("Please allow ads on this site"))
+      return realConfirm.call(window, msg);
+    window.navigation?.addEventListener("navigate", e => {
+      if (e.navigationType === "reload" || e.destination.url.includes("error-report.com"))
+        e.preventDefault();
+    });
+    return true;
+  };
 })();
